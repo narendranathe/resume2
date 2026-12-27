@@ -1,196 +1,112 @@
-%-------------------------
-% Resume in Latex
-% Author : Narendranth Edara
-% Based off of: https://github.com/narendranathe/resume2
-% License : MIT
-%------------------------
-
-\documentclass[letterpaper,11pt]{article}
-
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
+% Narendranath Edara. Standalone application template. Compile with pdfLaTeX or Tectonic.
+\documentclass[letterpaper,10pt]{article}
+\ifdefined\pdfglyphtounicode\else\makeatletter\let\pdfglyphtounicode\@gobbletwo\makeatother\fi
+\ifdefined\pdfgentounicode\else\newcount\pdfgentounicode\fi
+\usepackage[letterpaper,left=0.33in,right=0.33in,top=0.28in,bottom=0.30in,
+            includehead,headheight=11pt,headsep=5pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}\usepackage{microtype}}
+                          {\usepackage[expansion=false]{microtype}}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{needspace}
 \usepackage{fancyhdr}
-\usepackage[english]{babel}
-\usepackage{tabularx}
+\usepackage[hidelinks,pdftitle={Narendranath Edara - Resume},
+            pdfauthor={Narendranath Edara},pdfsubject={Data Engineer Resume}]{hyperref}
 \input{glyphtounicode}
-
-
-%----------FONT OPTIONS----------
-% sans-serif
-% \usepackage[sfdefault]{FiraSans}
-% \usepackage[sfdefault]{roboto}
-% \usepackage[sfdefault]{noto-sans}
-% \usepackage[default]{sourcesanspro}
-
-% serif
-% \usepackage{CormorantGaramond}
-% \usepackage{charter}
-
-
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
-
-\urlstyle{same}
-
+\pdfgentounicode=1                 % ATS-safe glyph -> unicode mapping
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\hyphenpenalty=400
 \raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\newlength{\SectionGapTop}\setlength{\SectionGapTop}{5pt}   % 3pt - 7pt
+\newlength{\SectionGapBot}\setlength{\SectionGapBot}{2pt}   % 1pt - 3pt
+\newlength{\ItemGap}\setlength{\ItemGap}{1.8pt}             % 0.8pt - 2.2pt. 1.8 is the
+\newlength{\BlockGap}\setlength{\BlockGap}{3pt}             % 2pt - 5pt
 
-% Ensure that generate pdf is machine readable/ATS parsable
-\pdfgentounicode=1
+\titleformat{\section}{\scshape\large}{}{0pt}{}[\vspace{-4pt}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{\SectionGapTop}{\SectionGapBot}
+\setlist[itemize]{leftmargin=0.14in,labelsep=0.05in,itemindent=0pt,
+                  itemsep=\ItemGap,topsep=1.5pt,parsep=0pt,partopsep=0pt}
+\renewcommand\labelitemi{\raisebox{0.2ex}{\small$\bullet$}}
 
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
-}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeSubSubheading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
-
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
+\newcommand{\roleheader}[4]{\vspace{\BlockGap}\needspace{4\baselineskip}%
+  \noindent\textbf{#1} $|$ \textit{#2} \hfill \textit{#3 $|$ #4}\par}
+\newcommand{\projheader}[3]{\vspace{\BlockGap}\needspace{3\baselineskip}%
+  \noindent\textbf{#1} $|$ \textit{#2} \hfill \textit{#3}\par}
+\newcommand{\rolecontext}[1]{\noindent\small\textit{#1}\par\vspace{1pt}}
+\newcommand{\summary}[1]{\vspace{2pt}\noindent\small #1\par\vspace{-2pt}}
+\newcommand{\earlierline}[1]{\vspace{\BlockGap}\noindent\small #1\par}
+\newcommand{\skillrow}[2]{\noindent\small\textbf{#1:} #2\par\vspace{-1pt}}
+\newcommand{\eduline}[1]{\noindent\small #1\par\vspace{-1pt}}
+\setlength{\ItemGap}{2.1pt}
+\setlength{\SectionGapTop}{6.2pt}
+\setlength{\BlockGap}{4.5pt}
+\newcommand{\resumeheader}{\begin{center}
+{\fontsize{19}{21}\selectfont\scshape Narendranath Edara}\\[2pt]
+\small Dallas, TX \,$|$\, \href{mailto:edara.narendranath@gmail.com}{edara.narendranath@gmail.com} \,$|$\, \href{https://www.linkedin.com/in/narendranathe/}{linkedin.com/in/narendranathe} \,$|$\, \href{https://github.com/narendranathe}{github.com/narendranathe} \,$|$\, \href{https://narendranathe.github.io/}{Portfolio}
+\end{center}\vspace{-4pt}}
 \begin{document}
-
-%----------HEADING----------
-
-\begin{center}
-    \textbf{\Huge \scshape Narendranath} \\ \vspace{1pt}
-    \small 123-456-7890 $|$ \href{mailto:your@email.com}{\underline{your@email.com}} $|$ 
-    \href{https://linkedin.com/in/narendranath}{\underline{linkedin.com/in/narendranath}} $|$
-    \href{https://github.com/narendranath}{\underline{github.com/narendranath}}
-\end{center}
-
-
-%-----------EDUCATION-----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Missouri University of Science and Technology}{Rolla, MO}
-      {Master of Science in Information Science and Technology}{Aug. 2019 -- May 2021}
-  \resumeSubHeadingListEnd
-
-
-%-----------EXPERIENCE-----------
-\section{Experience}
-  \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {Senior Data Engineer}{Jan. 2022 -- Present}
-      {ExponentHR}{Dallas, TX}
-      \resumeItemListStart
-        \resumeItem{Built enterprise data platforms and scalable analytics solutions processing large-scale HR datasets}
-        \resumeItem{Reduced deployment cycles from 3 months to 14 days by implementing Scrum sprints, achieving 85\% reduction}
-        \resumeItem{Aligned cross-functional teams (dev/test/IT/business) on priorities, enabling 6.5x faster deployments}
-        \resumeItem{Migrated on-premise STAR schemas to Microsoft Fabric cloud platform for improved scalability}
-        \resumeItem{Developed and optimized data pipelines using Python, SQL, Apache Spark, and Kafka}
-      \resumeItemListEnd
-
-    \resumeSubheading
-      {Data Engineer}{Jun. 2020 -- Dec. 2021}
-      {C2FO}{Kansas City, MO}
-      \resumeItemListStart
-        \resumeItem{Designed and maintained scalable data pipelines using Apache Spark and AWS services}
-        \resumeItem{Implemented ETL workflows for financial data processing and analytics reporting}
-        \resumeItem{Collaborated with analytics teams to optimize SQL queries and improve data warehouse performance}
-    \resumeItemListEnd
-
-    \resumeSubheading
-      {Data Engineer}{Jan. 2019 -- May 2020}
-      {Zomato / udaan.com}{India}
-      \resumeItemListStart
-        \resumeItem{Built data infrastructure supporting high-volume transaction processing for e-commerce platforms}
-        \resumeItem{Developed real-time data streaming solutions using Apache Kafka for event-driven architectures}
-        \resumeItem{Created automated reporting systems and dashboards for business intelligence teams}
-      \resumeItemListEnd
-
-  \resumeSubHeadingListEnd
-
-
-%-----------PROJECTS-----------
-\section{Projects}
-    \resumeSubHeadingListStart
-      \resumeProjectHeading
-          {\textbf{Real-Time Fraud Detection ML Platform} $|$ \emph{Python, Kafka, FastAPI, PostgreSQL, Docker}}{2024}
-          \resumeItemListStart
-            \resumeItem{Architected production-grade ML platform processing 100+ transactions per second}
-            \resumeItem{Achieved sub-millisecond prediction latency using optimized model serving infrastructure}
-            \resumeItem{Implemented fault-tolerant streaming pipeline with Apache Kafka for real-time event processing}
-          \resumeItemListEnd
-      \resumeProjectHeading
-          {\textbf{Portfolio Risk Analytics Platform} $|$ \emph{Python, SQL, Docker, REST API}}{2024}
-          \resumeItemListStart
-            \resumeItem{Built Value at Risk (VaR) calculation engine with 47.8 transactions per second throughput}
-            \resumeItem{Designed scalable architecture achieving sub-5-second end-to-end latency for risk metrics}
-            \resumeItem{Developed REST APIs for portfolio analysis serving enterprise-level financial computations}
-          \resumeItemListEnd
-    \resumeSubHeadingListEnd
-
-
-%-----------PROGRAMMING SKILLS-----------
+\resumeheader
+\small
+\summary{I own releases for a payroll reporting warehouse serving hundreds of companies. I design how payroll history is stored, lead recovery when data goes missing and build tools for checking AI-generated SQL.}
 \section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Languages}{: Python, SQL, Java} \\
-     \textbf{Frameworks}{: Apache Spark, Apache Kafka, FastAPI, Flask, Databricks} \\
-     \textbf{Developer Tools}{: Git, Docker, Azure, AWS, Microsoft Fabric, VS Code, PyCharm} \\
-     \textbf{Libraries}{: pandas, NumPy, scikit-learn, PySpark, MLflow}
-    }}
- \end{itemize}
+\skillrow{Data Engineering}{SQL, T-SQL, Python, SQL Server, SSIS, ETL, change data capture (CDC), dimensional modeling, data quality}
+\skillrow{Cloud \& Delivery}{Azure DevOps, CI/CD, Git, SQL Server Agent, Azure Kubernetes Service, Microsoft Fabric, Power BI, SSRS}
+\skillrow{AI \& Streaming}{MCP, Claude Code, Databricks AI/BI Genie, Apache Spark, PySpark, Kafka, Delta Lake, PostgreSQL, Redis}
+\section{Experience}
 
+\roleheader{Data Engineer}{ExponentHR}{Aug 2024 - Present}{Dallas, TX}
+\rolecontext{Primary developer for a multi-tenant payroll warehouse built on SQL Server and SSIS.}
+\begin{itemize}
+\item Owned database and ETL deployments across four environments in Azure DevOps. Ran or coordinated \textbf{15 production releases} in 2026, including hotfixes, with QA, IT and business owners.
+\item Traced missing updates for three clients to nightly jobs that stopped after the first step. Checked every client's job history in SQL, found five more affected and worked with IT to bring \textbf{all eight} up to date within two days.
+\item Built a \textbf{Claude Code tool} that helps developers catch SQL joins that could count a payment twice. Connected an employee onboarding assistant to business definitions and table relationships through the Model Context Protocol (MCP).
+\item Found \textbf{15 databases} missing from scheduled maintenance. Led a phased recovery with IT and retried only the three failed loads after IT freed log space. All 15 resumed scheduled loads that evening.
+\item Rebuilt a SQL Server database copy tool so QA could request its own test databases. Automated disk checks, cleanup and notifications in Azure Pipelines. The workflow ran about \textbf{70 times} in 2026.
+\item Kept past payroll reports accurate when pay codes changed names by storing descriptions by year. On a test server with about 280,000 rows, set-based joins cut query time from 66 to 1.4 seconds and returned identical results.
+\item Defining how tables join and which rows each metric counts across \textbf{nine business areas} in Databricks AI/BI Genie.
+\end{itemize}
 
-%-------------------------------------------
+\roleheader{Data Engineer}{Missouri S\&T}{Aug 2023 - Jul 2024}{Rolla, MO}
+\rolecontext{Built anomaly detection pipelines for campus services on Azure and contributed to research on online reviews.}
+\begin{itemize}
+\item Saved \textbf{\$3,200 a month} by moving anomaly detection from 20 fixed nodes to 4-8 autoscaling nodes on Azure Kubernetes Service. Tuned thresholds by service to filter out about 250 false alarms a week.
+\item Coauthored a peer-reviewed study comparing V\mbox{A}DER and RoBERTa sentiment scores with museum visitors' ratings.
+\end{itemize}
+
+\roleheader{Product Intern}{C2FO}{Jun 2023 - Aug 2023}{Kansas City, KS}
+\rolecontext{Worked with product and operations on a platform where suppliers offer discounts in exchange for early payment.}
+\begin{itemize}
+\item Interviewed suppliers and analyzed offers in SQL to define when suppliers could withdraw an early payment offer. Wrote the product requirements for the preferred offers tool and reviewed the workflow with operations.
+\end{itemize}
+
+\roleheader{Business Intelligence Analyst}{Udaan}{Sep 2020 - Mar 2021}{Nashik, India}
+\rolecontext{Planned purchasing and warehouse capacity for the launch of a wholesale market in Nashik.}
+\begin{itemize}
+\item Used retailer demand forecasts to guide inventory purchases, helping the team fill \textbf{99.3\% of orders} during the launch.
+\end{itemize}
+
+\roleheader{Business Analyst}{Zomato}{Mar 2018 - Sep 2020}{Hyderabad, India}
+\rolecontext{Managed 300 restaurant accounts and tracked pricing, delivery coverage and contribution per order.}
+\begin{itemize}
+\item Replaced weekly reports with a live feed of competitor prices and delivery times to guide pricing decisions.
+\end{itemize}
+\section{Projects}
+\projheader{\href{https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens}{Filing Lens}}{Python, scikit-learn, SEC XBRL, MCP}{2026}
+\begin{itemize}
+\item Mapped investor questions to six metrics and 117 facts from SEC filings. Tested whether the assistant cited the correct filing, excluded disclosures made after the requested date and flagged missing evidence.
+\end{itemize}
+\projheader{\href{https://github.com/narendranathe/portfolio-risk-analytics/tree/main/src/streaming}{Portfolio Risk Analytics}}{Kafka, PySpark, Delta Lake}{2026}
+\begin{itemize}
+\item Grouped Kafka market ticks in five-second processing windows with Spark Structured Streaming. Built a separate Delta Lake writer that preserves event, broker and ingestion times to trace delays.
+\end{itemize}
+\section{Education \& Certifications}
+\eduline{Missouri University of Science and Technology - M.S. in Information Science and Technology, GPA 4.0/4.0 \hfill Dec 2023}
+\eduline{Gayatri Vidya Parishad College of Engineering - B.Tech. in Mechanical Engineering \hfill May 2017}
+\eduline{Microsoft Certified Fabric Data Engineer Associate (DP-700) $|$ \href{https://doi.org/10.1080/10495142.2025.2525123}{Peer-reviewed research on visitor sentiment, 2025}}
 \end{document}
